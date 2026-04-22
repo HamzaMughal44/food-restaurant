@@ -464,12 +464,91 @@
             transform: translateY(0);
         }
 
+        @media (max-width: 1024px) {
+            .container { padding: 0 1.5rem; }
+            .hero h1 { font-size: 5rem; }
+        }
+
         @media (max-width: 768px) {
             #cursor, #cursor-follower { display: none; }
-            * { cursor: auto; }
+            * { cursor: auto !important; }
+            
+            nav { padding: 1.5rem 0; }
             .nav-links { display: none; }
+            
+            .menu-toggle {
+                display: flex !important;
+                flex-direction: column;
+                gap: 6px;
+                z-index: 1001;
+            }
+
+            .menu-toggle span {
+                width: 30px;
+                height: 2px;
+                background: var(--accent-color);
+                transition: var(--transition);
+            }
+
+            /* Mobile Menu Open State */
+            .menu-toggle.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+            .menu-toggle.active span:nth-child(2) { opacity: 0; }
+            .menu-toggle.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+            .nav-content .btn-gold { display: none; } /* Hide on mobile navbar */
+
+            .mobile-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background: var(--bg-color);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2.5rem;
+                transition: var(--transition);
+                z-index: 1000;
+            }
+
+            .mobile-menu.active { right: 0; }
+
+            .mobile-menu a {
+                font-family: 'Playfair Display', serif;
+                font-size: 2rem;
+                color: var(--text-color);
+                text-decoration: none;
+                transition: var(--transition);
+            }
+
+            .mobile-menu a:hover { color: var(--accent-color); }
+
+            .hero { background-attachment: scroll; } /* Better performance on mobile */
             .hero h1 { font-size: 3.5rem; }
-            .section-padding { padding: 6rem 0; }
+            .hero-btns { flex-direction: column; gap: 1rem; width: 100%; max-width: 300px; margin: 0 auto; }
+            .btn { width: 100%; text-align: center; }
+
+            .section-padding { padding: 5rem 0; }
+            .section-header { margin-bottom: 4rem; }
+            .section-header h2 { font-size: 2.5rem; }
+
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+            .stat-item h3 { font-size: 2.5rem; }
+
+            .dishes-grid { grid-template-columns: 1fr; }
+            .dish-img { height: 250px; }
+
+            .footer-grid { grid-template-columns: 1fr; gap: 3rem; text-align: center; }
+            .footer-col .logo { margin: 0 auto 1.5rem; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2.8rem; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .cta-box { padding: 4rem 1.5rem; }
+            .whatsapp-btn { padding: 1rem 2rem; font-size: 0.8rem; }
         }
     </style>
 </head>
@@ -487,7 +566,22 @@
                 <li><a href="#about">Philosophy</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
-            <a href="https://wa.me/923000000000?text=I%20would%20like%20to%20reserve%20a%20table" class="btn btn-gold">Reserve Now</a>
+            <div class="nav-actions" style="display: flex; align-items: center; gap: 2rem;">
+                <a href="https://wa.me/923000000000?text=I%20would%20like%20to%20reserve%20a%20table" class="btn btn-gold">Reserve Now</a>
+                <div class="menu-toggle" id="mobile-toggle" style="display: none; cursor: pointer;">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu Overlay -->
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#about">Philosophy</a>
+            <a href="#contact">Contact</a>
+            <a href="https://wa.me/923000000000" class="btn btn-gold" style="width: auto; margin-top: 1rem;">Reserve Now</a>
         </div>
     </nav>
 
@@ -724,6 +818,25 @@
             link.addEventListener('mouseleave', () => {
                 follower.style.transform = 'scale(1)';
                 follower.style.background = 'transparent';
+            });
+        });
+
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-menu a');
+
+        mobileToggle.addEventListener('click', () => {
+            mobileToggle.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : 'auto';
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileToggle.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = 'auto';
             });
         });
     </script>
